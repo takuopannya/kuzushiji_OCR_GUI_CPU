@@ -1,0 +1,72 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+
+# 実行時生成物
+uploads/
+outputs/
+app.log
+
+# モデル・大容量ファイル（別配布）
+ndlkotenocr_cli/src/ndl_kotenseki_layout/models/*.pth
+ndlkotenocr_cli/src/text_kotenseki_recognition/model-ver2/
+ndlkotenocr_cli/src/**/models/*.bin
+ndlkotenocr_cli/src/**/models/*.pt
+model-ver2.zip
+
+# ノートブックキャッシュ
+*.ipynb_checkpoints/
+
+# 環境ファイル
+.env
+.venv/
+
+# IDE
+.vscode/
+.idea/
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Environment
+.venv/
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Mac
+__MACOSX
+
+# Project Specific
+outputs/
+uploads/
+2.0.0
+app.log

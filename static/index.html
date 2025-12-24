@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuzushiji OCR & Translation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <header class="start-header">
+                <h1>くずし字OCR & 現代語訳</h1>
+                <p>古典籍の画像を読み取り、テキスト化・翻訳を支援します。</p>
+            </header>
+            <div class="mode-selection">
+                <div class="mode-card" id="mode-single">
+                    <div class="icon">📄</div>
+                    <h2>単ファイル処理</h2>
+                    <p>1枚の画像をアップロードして処理します。</p>
+                </div>
+                <div class="mode-card" id="mode-batch">
+                    <div class="icon">G</div>
+                    <!-- Changed from 📁 to Text/Icon to avoid emoji issue if any, but emoji is fine -->
+                    <div class="icon">📁</div>
+                    <h2>フォルダ一括処理</h2>
+                    <p>フォルダ内の画像をまとめて処理します。</p>
+                </div>
+            </div>
+            <button id="open-settings-btn" class="settings-link-btn">⚙️ 設定 (APIキー・保存先)</button>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>設定</h2>
+
+                <div class="settings-group">
+                    <h3>保存設定</h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="setting-auto-create-folder" checked>
+                        <span>OCRフォルダを自動作成して保存する</span>
+                    </label>
+                    <p class="description">
+                        （フォルダ一括処理時）選択したフォルダ内に「OCR」フォルダを自動作成し、そこに結果を保存します。<br>
+                        （単ファイル時）「保存」ボタンを押した際に保存先を指定します。
+                    </p>
+                </div>
+
+
+
+                <div class="settings-actions">
+                    <button id="save-settings-btn" class="primary-btn">設定を保存</button>
+                    <div id="settings-status"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Workspace (Hidden initially) -->
+        <main id="main-workspace" class="hidden">
+            <header class="workspace-header">
+                <button id="back-to-start" class="text-btn">← モード選択に戻る</button>
+                <div class="current-mode-display" id="current-mode-display"></div>
+                <button id="workspace-settings-btn" class="icon-btn">⚙️</button>
+            </header>
+
+            <!-- Initial Setup Step (Forced Folder Selection) -->
+            <section id="step-setup" class="step-container hidden"
+                style="text-align: center; padding: 40px; background: white; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                <div style="font-size: 3rem; margin-bottom: 20px;">📂</div>
+                <h2>まずは保存先を設定</h2>
+                <p style="margin-bottom: 30px; color: #666;">OCR結果と翻訳データを保存するフォルダを選択してください。</p>
+                <button id="initial-select-folder-btn" class="primary-btn">保存先フォルダを選択</button>
+            </section>
+
+            <!-- File Selection / Drop Zone (Initially Hidden in Single Mode) -->
+            <section class="upload-section hidden" id="upload-section">
+                <!-- Content changes based on mode -->
+                <div id="drop-zone" class="drop-zone">
+                    <p id="drop-text">画像を選択またはドロップ</p>
+                    <input type="file" id="file-input" accept="image/*" hidden multiple>
+                    <button id="select-folder-trigger" class="secondary-btn hidden">フォルダを選択</button>
+                </div>
+            </section>
+
+            <!-- Folder Info (Batch Mode / Save Location) -->
+            <div id="folder-info-bar" class="folder-info-bar hidden">
+                <div class="folder-info-content">
+                    <span id="folder-path-display">保存先: 未設定</span>
+                    <button id="change-save-folder-btn" class="text-btn"
+                        style="font-size: 0.9em; margin-left: 10px; text-decoration: underline;">変更</button>
+                    <span id="auto-save-badge" class="badge" style="margin-left: 15px;">自動保存: ON (OCRフォルダ)</span>
+                </div>
+            </div>
+
+            <div class="global-actions" id="global-actions" style="display: none;">
+                <button id="process-batch-btn" class="primary-btn hidden">一括処理開始</button>
+                <div class="batch-actions-group">
+                    <button id="copy-all-btn" class="secondary-btn">すべてコピー</button>
+
+                    <button id="download-all-btn" class="secondary-btn">結果をダウンロード</button>
+                </div>
+            </div>
+
+            <div class="workspace-content" id="workspace-content">
+                <!-- Dynamic content will be added here -->
+            </div>
+        </main>
+
+        <div id="loading-overlay" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <p id="loading-text">処理中...</p>
+        </div>
+    </div>
+    <script src="/static/script.js?v=2"></script>
+</body>
+
+</html>
