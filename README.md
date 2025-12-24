@@ -1,0 +1,2 @@
+# kuzushiji_OCR_GUI_GPU
+NDLのくずし字OCRにGUIを付けブラウザで使用できるようにしました。
