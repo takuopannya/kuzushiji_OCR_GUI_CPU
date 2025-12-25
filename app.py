@@ -159,7 +159,7 @@ async def ocr_endpoint(file: UploadFile = File(...)):
         logger.info("Starting OCR inference subprocess...")
         logger.info(f"Using python executable: {sys.executable}")
         
-        config_file = NDL_DIR / "config_cuda.yml"
+        config_file = NDL_DIR / "config.yml"
         cmd = [
             sys.executable,
             str(NDL_DIR / "main.py"),

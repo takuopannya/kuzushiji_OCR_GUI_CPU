@@ -70,3 +70,6 @@ outputs/
 uploads/
 2.0.0
 app.log
+
+# Cursor IDE
+.specstory/

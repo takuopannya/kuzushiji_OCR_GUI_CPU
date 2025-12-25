@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-# kuzushiji_OCR_GUI_GPU
-NDLのくずし字OCRにGUIを付けブラウザで使用できるようにしました。
-=======
-# KUZUSHIJI OCR GUI. GPU Ver.
+# KUZUSHIJI OCR GUI. CPU Ver.
 
 [English follows Japanese](#kuzushiji-ocr-app-english)
 
@@ -21,11 +17,12 @@ NDLのくずし字OCRにGUIを付けブラウザで使用できるようにし�
 *   **使いやすいUI**: 画像のアップロードから結果の確認・修正まで、ブラウザで完結します。
 *   **バッチ処理**: 画像1枚から大量のフォルダ処理まで対応。
 *   **ローカル実行**: データは外部に送信されず、ご自身のPC内で安全に処理されます。
+*   **CPU対応**: GPUがなくてもCPUで動作します。
 
 ## 必要要件
 
 *   **OS**: Windows (Windows 10/11)
-*   **GPU**: NVIDIA GPU (CUDA対応) ※推奨
+*   **CPU**: 一般的なCPUで動作可能（GPU不要）
 *   **Python環境**: Anaconda または Miniconda
 
 ## インストール方法
@@ -44,11 +41,11 @@ NDLのくずし字OCRにGUIを付けブラウザで使用できるようにし�
     ```
 
 3.  **依存関係のインストール**
-    付属のバッチスクリプトを使用して、PyTorch (CUDA対応版) やその他のライブラリをインストールします。
+    付属のバッチスクリプトを使用して、PyTorch (CPU版) やその他のライブラリをインストールします。
     ```cmd
     install_deps_conda.bat
     ```
-    ※ `install_deps_conda.bat` は `torch` (CUDA 11.8対応), `mmcv`, `ndlkotenocr_cli` などを自動的にセットアップします。
+    ※ `install_deps_conda.bat` は `torch` (CPU版), `mmcv`, `ndlkotenocr_cli` などを自動的にセットアップします。
 
 4.  **モデルファイルのダウンロード**
     リポジトリにはモデルを含めていません。以下で自動取得します。
@@ -77,6 +74,11 @@ NDLのくずし字OCRにGUIを付けブラウザで使用できるようにし�
     *   **フォルダ一括処理**: 「フォルダ一括処理」タブに切り替え、対象のフォルダパスを入力して実行します。
     *   結果は画面上で直接編集・保存できます。
 
+## 注意事項
+
+*   CPU版では処理速度がGPU版と比較して遅くなる場合があります。
+*   大量の画像を処理する場合は、処理に時間がかかる可能性があります。
+
 ## ライセンス / クレジット
 
 本プロジェクトは [ndl-lab/ndlkotenocr_cli](https://github.com/ndl-lab/ndlkotenocr_cli) を使用しています。
@@ -85,7 +87,7 @@ NDLのくずし字OCRにGUIを付けブラウザで使用できるようにし�
 ---
 
 <a id="kuzushiji-ocr-app-english"></a>
-# KUZUSHIJI OCR GUI. GPU Ver. (English)
+# KUZUSHIJI OCR GUI. CPU Ver. (English)
 
 **"NDL Koten OCR (CLI) is accurate, but the command line is too hard..."**
 
@@ -102,11 +104,12 @@ You can digitize Kuzushiji (classical Japanese script) simply by dragging and dr
 *   **All-in-One**: Upload, view, and correct results entirely within your browser.
 *   **Batch Processing**: Supports single images and batch folder processing.
 *   **Local Execution**: Your data remains safe on your local machine; nothing is sent to the cloud.
+*   **CPU Support**: Works on CPU without requiring a GPU.
 
 ## Prerequisites
 
 *   **OS**: Windows (Windows 10/11)
-*   **GPU**: NVIDIA GPU (CUDA compatible) *Recommended*
+*   **CPU**: Works on standard CPUs (GPU not required)
 *   **Python Environment**: Anaconda or Miniconda
 
 ## Installation
@@ -125,11 +128,11 @@ You can digitize Kuzushiji (classical Japanese script) simply by dragging and dr
     ```
 
 3.  **Install Dependencies**
-    Use the provided batch script to install PyTorch (CUDA enabled) and other dependencies.
+    Use the provided batch script to install PyTorch (CPU version) and other dependencies.
     ```cmd
     install_deps_conda.bat
     ```
-    *Note: `install_deps_conda.bat` sets up `torch` (CUDA 11.8), `mmcv`, `ndlkotenocr_cli`, and other requirements automatically.*
+    *Note: `install_deps_conda.bat` sets up `torch` (CPU version), `mmcv`, `ndlkotenocr_cli`, and other requirements automatically.*
 
 ## Usage
 
@@ -144,8 +147,12 @@ You can digitize Kuzushiji (classical Japanese script) simply by dragging and dr
     *   **Batch Processing**: Switch to the "Batch" tab to process entire folders.
     *   You can edit and save the results directly in the browser.
 
+## Notes
+
+*   CPU version may be slower compared to GPU version.
+*   Processing large batches of images may take considerable time.
+
 ## Credits / License
 
 This project uses [ndl-lab/ndlkotenocr_cli](https://github.com/ndl-lab/ndlkotenocr_cli).
 Please use in accordance with the licenses of the respective models and libraries.
->>>>>>> 14a2bb8 (Initial commit)
